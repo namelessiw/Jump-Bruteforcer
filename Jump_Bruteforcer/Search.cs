@@ -98,7 +98,7 @@ namespace Jump_Bruteforcer
         }
 
         public readonly uint[,] GoalDistance = new uint[Map.WIDTH, Map.HEIGHT];
-        private readonly uint[] goalDistanceCells = new uint[Map.WIDTH * Map.HEIGHT];
+        private readonly uint[] goalDistanceCells = new uint[Map.WIDTH * Map.HEIGHT + 1];
 
         public void FloodFill()
         {
@@ -192,14 +192,20 @@ namespace Jump_Bruteforcer
             int nodesVisited;
             uint timestamp = uint.MaxValue;
 
-            uint rootDistance = Distance(root);
             var openSet = new PriorityQueue<SearchNode, ulong>();
-            openSet.Enqueue(new SearchNode(root.State, root.NodeIndex), Priority(rootDistance, timestamp));
-
             var pathLinks = new PathLinkStore();
             var visitedStateKeys = new VisitedStateSet();
             var neighborCandidates = new NeighborCandidate[PlayerNode.MaxNeighborCount];
             int[] closedStates = new int[Map.WIDTH * Map.HEIGHT];
+
+            if (start.x < 0 || start.y < 0 || start.x > Map.WIDTH || start.y >= Map.HEIGHT)
+            {
+                goto SEARCH_FAILURE;
+            }
+
+            uint rootDistance = Distance(root);
+            openSet.Enqueue(new SearchNode(root.State, root.NodeIndex), Priority(rootDistance, timestamp));
+
             if (rootDistance != uint.MaxValue)
             {
                 bool rootVisited = false;
@@ -261,7 +267,8 @@ namespace Jump_Bruteforcer
                 }
             }
 
-            
+        SEARCH_FAILURE:
+
             SearchElapsed = Stopwatch.GetElapsedTime(searchStartTime);
             Strat = "SEARCH FAILURE";
             VisualizeSearch.CountStates(openSet, closedStates);

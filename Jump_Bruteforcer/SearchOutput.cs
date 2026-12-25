@@ -180,6 +180,24 @@ namespace Jump_Bruteforcer
             return sb.ToString().Trim();
         }
 
+        // libTAS keyboard frames use hexadecimal X11 keysyms. Jump and Release map to J and K.
+        public static string GetLibTasMacro(List<Input> inputs)
+        {
+            StringBuilder sb = new();
+            List<string> keys = new(4);
+            foreach (Input input in inputs)
+            {
+                keys.Clear();
+                if ((input & Input.Left) != 0) keys.Add("ff51");
+                if ((input & Input.Right) != 0) keys.Add("ff53");
+                if ((input & Input.Jump) != 0) keys.Add("6a");
+                if ((input & Input.Release) != 0) keys.Add("6b");
+                if (keys.Count > 0) sb.Append("|K").AppendJoin(':', keys);
+                sb.Append("|\n");
+            }
+            return sb.ToString();
+        }
+
         public static string GetMacro(List<Input> inputs)
         {
             if (inputs.Count == 0)

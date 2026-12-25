@@ -200,6 +200,11 @@ namespace Jump_Bruteforcer
             Clipboard.SetDataObject(s.Macro);
         }
 
+        private void CopyLibTasMacroButton_Click(object sender, RoutedEventArgs e)
+        {
+            Clipboard.SetDataObject(s.LibTasMacro);
+        }
+
 
     }
 }

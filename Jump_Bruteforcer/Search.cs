@@ -53,6 +53,7 @@ namespace Jump_Bruteforcer
         private String nodesVisited = "";
         private String timeTaken = "";
         private String macro = "";
+        private String libTasMacro = "";
         public PointCollection PlayerPath { get { return playerPath; } set { playerPath = value; OnPropertyChanged(); } }
         public int StartX { get { return start.x; } set { start.x = value; OnPropertyChanged(); } }
         public double StartY { get { return start.y; } set { start.y = value; OnPropertyChanged(); } }
@@ -64,6 +65,7 @@ namespace Jump_Bruteforcer
         public double StartingVSpeed { get { return startingVSpeed; } set { startingVSpeed = value; OnPropertyChanged(); } }
         public String TimeTaken { get { return timeTaken; } set { timeTaken = value; OnPropertyChanged(); } }
         public String Macro { get { return macro; } set { macro = value; } }
+        public String LibTasMacro { get { return libTasMacro; } set { libTasMacro = value; } }
         // Numeric timings exclude map loading and result rendering/export.
         public TimeSpan FloodFillElapsed { get; private set; }
         public TimeSpan SearchElapsed { get; private set; }
@@ -212,6 +214,7 @@ namespace Jump_Bruteforcer
                         (List<Input> inputs, PointCollection points) = SearchOutput.GetPath(root, v.NodeIndex, pathLinks, CollisionMap);
                         TimeTaken = Stopwatch.GetElapsedTime(startTime).ToString(@"dd\:hh\:mm\:ss\.ff");
                         Macro = SearchOutput.GetMacro(inputs);
+                        LibTasMacro = SearchOutput.GetLibTasMacro(inputs);
                         Strat = $"Frames: {inputs.Count}\n\nVertical inputs:\n{SearchOutput.GetVerticalInputString(inputs, true)}\n\nHorizontal inputs:\n{SearchOutput.GetHorizontalInputString(inputs)}\n\nInputs per frame:\n{SearchOutput.GetInputString(inputs)}";
                         PlayerPath = points;
 
